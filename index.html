@@ -10,18 +10,58 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
   <script>
-    // A directly opened preview must not pollute production analytics or subscriptions.
+    // Basic Consent Mode: do not load the Google tag before affirmative consent.
+    // Local previews never send production analytics or subscriptions.
     const LOCAL_PREVIEW = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    const GA_ID = 'G-J0X5VD55S6';
+    const CONSENT_KEY = 'txtigence.analyticsConsent.v1';
+    const CONSENT_AGE = 180 * 24 * 60 * 60 * 1000;
+    const denied = {analytics_storage:'denied', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'};
+    window['ga-disable-' + GA_ID] = true;
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    if (!LOCAL_PREVIEW) {
-      const analytics = document.createElement('script');
-      analytics.async = true;
-      analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-J0X5VD55S6';
-      document.head.appendChild(analytics);
-      gtag('js', new Date());
-      gtag('config', 'G-J0X5VD55S6');
+    gtag('consent', 'default', denied);
+    function readConsent() {
+      try {
+        const entry = JSON.parse(localStorage.getItem(CONSENT_KEY));
+        if (entry && ['accepted','declined'].includes(entry.choice) && Number.isFinite(entry.at) && Date.now() >= entry.at && Date.now()-entry.at < CONSENT_AGE) return entry.choice;
+      } catch (_) {}
+      return null;
     }
+    let analyticsConsent = readConsent();
+    let analyticsStarted = false;
+    function clearAnalyticsCookies() {
+      // GA4 first-party cookies from this landing page (host-only and parent domain).
+      const names = document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_ga(?:_|$)/.test(n) || /^_gid$|^_gat(?:_|$)/.test(n));
+      const domains = ['', location.hostname, 'txtigence.com', '.txtigence.com'];
+      for (const name of names) for (const domain of domains) {
+        document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + (domain ? '; Domain=' + domain : '') + (location.protocol === 'https:' ? '; Secure' : '');
+      }
+    }
+    function applyAnalyticsConsent(choice) {
+      analyticsConsent = choice;
+      const allowed = choice === 'accepted' && !LOCAL_PREVIEW;
+      window['ga-disable-' + GA_ID] = !allowed;
+      if (!allowed) {
+        if (analyticsStarted) gtag('consent', 'update', denied);
+        clearAnalyticsCookies();
+        return;
+      }
+      gtag('consent', 'update', {...denied, analytics_storage:'granted'});
+      if (!analyticsStarted) {
+        analyticsStarted = true;
+        gtag('js', new Date());
+        gtag('config', GA_ID, {allow_google_signals:false, allow_ad_personalization_signals:false});
+        const analytics = document.createElement('script');
+        analytics.async = true;
+        analytics.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+        document.head.appendChild(analytics);
+      }
+    }
+    function analyticsEvent(name, params) {
+      if (!LOCAL_PREVIEW && analyticsConsent === 'accepted' && analyticsStarted) gtag('event', name, params);
+    }
+    applyAnalyticsConsent(analyticsConsent);
   </script>
   <style>
     /* Original zinc palette; one official brand green. */
@@ -129,6 +169,17 @@
       .demo-actions .secondary {min-height:44px;}
     }
     @media (prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto!important; transition:none!important;}}
+    .privacy-notice {margin-top:12px; font:400 12px/1.6 var(--sans); color:var(--zinc-400);}
+    .privacy-notice a,.consent-copy a {color:var(--brand-green);text-decoration:underline;}
+    .footer-link-button {font:inherit;color:var(--zinc-400);border:0;padding:0;background:none;text-decoration:underline;}
+    .footer-link-button:hover {color:var(--brand-green);}
+    .consent-panel {position:fixed;z-index:20;bottom:16px;right:16px;width:min(420px,calc(100% - 32px));padding:18px;background:var(--zinc-950);border:1px solid var(--zinc-700);border-radius:8px;box-shadow:0 4px 20px #0008;}
+    .consent-copy {font:400 13px/1.6 var(--sans);color:var(--zinc-300);margin:0 0 14px;}
+    .consent-actions {display:flex;gap:8px;flex-wrap:wrap;}
+    .consent-choice {flex:1 1 140px;padding:10px 8px;border:1px solid var(--brand-green);border-radius:4px;background:transparent;color:var(--brand-green);font:600 12px/1.5 var(--mono);}
+    .consent-choice:hover,.consent-choice:focus-visible {background:var(--zinc-800);}
+    .consent-status {margin-top:10px;font:400 11px/1.5 var(--mono);color:var(--zinc-400);}
+    @media(max-width:480px) {.consent-panel {right:8px;bottom:8px;width:calc(100% - 16px);padding:14px;}}
   </style>
 </head>
 <body>
@@ -205,9 +256,10 @@
       <p class="devlog-copy">Get high-level architecture updates, engine breakdowns, game announcements, and early playtest access. No spam.</p>
       <form id="signup-form" class="signup">
         <label class="sr-only" for="email-input">Email address</label>
-        <input type="email" id="email-input" name="email" required autocomplete="email" placeholder="you@example.com" class="email">
+        <input type="email" id="email-input" name="email" aria-describedby="signup-privacy" required autocomplete="email" placeholder="you@example.com" class="email">
         <button type="submit" id="submit-button" class="primary">Subscribe</button>
       </form>
+      <p class="privacy-notice" id="signup-privacy">By subscribing, you agree to receive the TXTIGENCE Devlog by email. Providing your email is voluntary. We use it to manage your subscription and send updates. You can unsubscribe at any time. See our <a href="privacy.html">Privacy Policy</a> for information about your rights and how to contact us.</p>
       <p id="form-message" class="form-message" role="status" aria-live="polite" hidden></p>
     </section>
   </main>
@@ -218,10 +270,20 @@
         <a href="mailto:hello@txtigence.com">contact</a>
         <!-- Replace with real links before publication, never use href="#". -->
         <span class="pending" title="Steam page pending">steam (soon)</span>
-        <span class="pending" title="Privacy policy pending — complete before public release">privacy (pending)</span>
+        <a href="privacy.html">privacy</a>
+        <button type="button" class="footer-link-button" id="cookie-settings" aria-controls="consent-panel" aria-expanded="false">cookie settings</button>
       </div>
     </div>
   </footer>
+  <aside id="consent-panel" class="consent-panel" aria-labelledby="consent-heading" hidden>
+    <h2 id="consent-heading" class="section-label">// PRIVACY &amp; COOKIES</h2>
+    <p class="consent-copy">We use optional analytics cookies to understand how visitors use TXTIGENCE and improve their experience. No advertising cookies. You can change your choice at any time in Cookie settings. <a href="privacy.html">Privacy Policy</a>.</p>
+    <div class="consent-actions">
+      <button type="button" id="consent-accept" class="consent-choice">ACCEPT ANALYTICS</button>
+      <button type="button" id="consent-decline" class="consent-choice">DECLINE</button>
+    </div>
+    <p id="consent-status" class="consent-status" role="status" hidden></p>
+  </aside>
   <dialog id="screenshot-dialog" class="zoom-dialog" aria-labelledby="screenshot-title">
     <div class="zoom-toolbar">
       <span id="screenshot-title">The Hollow Spire / Screenshot</span>
@@ -238,6 +300,34 @@
     const DEMO_URL = 'https://demo.txtigence.com';
     const GOOGLE_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxmsA6jPYIMxte1n06oFMewHwOe3rRGG0k_9t2K5AoK1Rp5zMpYV-KA96oJlyE0dn9q/exec';
     const byId = id => document.getElementById(id);
+    const consentPanel = byId('consent-panel'), cookieSettings = byId('cookie-settings');
+    const consentStatus = byId('consent-status');
+    function showConsentPanel(show) {
+      consentPanel.hidden = !show;
+      cookieSettings.setAttribute('aria-expanded', String(show));
+      consentStatus.hidden = analyticsConsent === null;
+      consentStatus.textContent = analyticsConsent === 'accepted' ? 'Current choice: analytics accepted.' : 'Current choice: analytics declined.';
+    }
+    function chooseConsent(choice) {
+      try {localStorage.setItem(CONSENT_KEY, JSON.stringify({choice,at:Date.now()}));} catch (_) {}
+      applyAnalyticsConsent(choice);
+      showConsentPanel(false);
+      cookieSettings.focus({preventScroll:true});
+    }
+    byId('consent-accept').addEventListener('click', () => chooseConsent('accepted'));
+    byId('consent-decline').addEventListener('click', () => chooseConsent('declined'));
+    cookieSettings.addEventListener('click', () => {
+      const open = consentPanel.hidden;
+      showConsentPanel(open);
+      if (open) byId('consent-accept').focus({preventScroll:true});
+    });
+    window.addEventListener('storage', event => {
+      if (event.key === CONSENT_KEY || event.key === null) {
+        applyAnalyticsConsent(readConsent());
+        showConsentPanel(analyticsConsent === null);
+      }
+    });
+    showConsentPanel(analyticsConsent === null);
     const shell = byId('game-container'), poster = byId('game-poster'), frame = byId('game-frame');
     const launch = byId('launch-demo'), enlarge = byId('enlarge-screenshot');
     const fullscreen = byId('fullscreen-demo'), showScreenshot = byId('show-screenshot'), openDemo = byId('open-demo');
@@ -329,7 +419,7 @@
         body:JSON.stringify({email:userEmail})
       }).then(() => {
         // Opaque response: a resolved fetch does not confirm the server accepted or saved the email.
-        gtag('event', 'generate_lead', {'event_category':'engagement', 'event_label':'Devlog Subscription'});
+        analyticsEvent('generate_lead', {'event_category':'engagement', 'event_label':'Devlog Subscription'});
         messageText.textContent = '// SUCCESS: WELCOME TO THE DEVLOG.';
         messageText.hidden = false;
         emailInput.value = '';

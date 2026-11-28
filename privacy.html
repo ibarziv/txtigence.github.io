@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TXTIGENCE | Privacy Policy</title><link rel="icon" href="assets/txtigence-logo.svg" type="image/svg+xml">  <style>
+    /* Original zinc palette; one official brand green. */
+    :root {
+      color-scheme: dark;
+      --zinc-950:#09090b; --zinc-900:#18181b; --zinc-800:#27272a;
+      --zinc-700:#3f3f46; --zinc-600:#52525b; --zinc-500:#71717a;
+      --zinc-400:#a1a1aa; --zinc-300:#d4d4d8; --zinc-200:#e4e4e7; --zinc-100:#f4f4f5;
+      --brand-green:#10B981;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'Fira Code', 'DejaVu Sans Mono', Consolas, monospace;
+      --gutter:24px;
+    }
+    *,*::before,*::after {box-sizing:border-box;}
+    [hidden] {display:none!important;}
+    body {margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--zinc-950); color:var(--zinc-100); font-family:var(--sans);}
+    ::selection {background:var(--brand-green); color:var(--zinc-950);}
+    img {display:block; max-width:100%;}
+    button,input {font:inherit;}
+    button {cursor:pointer;}
+    a {color:inherit; text-decoration:none;}
+    a:hover {color:var(--brand-green);}
+    :focus-visible {outline:2px solid var(--brand-green); outline-offset:4px;}
+    p,h1,h2,h3,figure {margin:0;}
+    .narrow {width:calc(100% - 2 * var(--gutter)); max-width:672px; margin-inline:auto; min-width:0;}
+    .wide {width:calc(100% - 2 * var(--gutter)); max-width:1440px; margin-inline:auto; min-width:0;}
+    .site-header {background:rgba(24,24,27,.3); border-bottom:1px solid rgba(39,39,42,.8); padding:16px 0; font-family:var(--mono);}
+    .header-inner {display:flex; justify-content:space-between; align-items:center; gap:12px;}
+    .ready {color:var(--brand-green); font-size:14px; font-weight:600; letter-spacing:.05em;}
+    .est {font-size:12px; color:var(--zinc-500); white-space:nowrap;}
+    main {flex:1; padding:48px 0 64px;}
+    .brand {display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:30px;}
+    .brand-logo {width:224px; height:224px; object-fit:contain; margin-bottom:2px; filter:drop-shadow(0 0 15px rgba(16,185,129,.15));}
+    .brand-name {font-family:var(--mono); font-size:clamp(25px,4vw,32px); line-height:1.3; letter-spacing:.12em; color:var(--brand-green); font-weight:600;}
+    .tagline {margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--zinc-500); letter-spacing:.1em; line-height:1.65; text-transform:uppercase;}
+    .prose {color:var(--zinc-400); font-weight:300; font-size:17px; line-height:1.7;}
+    .prose p+p {margin-top:16px;}
+    .techline {font:400 13px/1.7 var(--mono); color:var(--zinc-500); margin-top:16px;}
+    .section {margin-top:54px;}
+    .section-label {font:600 14px/1.6 var(--mono); letter-spacing:.05em; color:var(--brand-green); text-transform:uppercase; margin-bottom:10px;}
+    .lethaven-logo-slot {display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; min-height:100px; margin:14px 0 22px;}
+    .lethaven-title {width:100%;}
+    .lethaven-logo {width:100%; height:auto; object-fit:contain;}
+    .story-hook {font-weight:600; color:var(--zinc-200);}
+    .opening {border:1px solid rgba(16,185,129,.38); border-radius:8px; padding:22px 24px; margin:0 0 25px; background:rgba(24,24,27,.18); font:400 14px/1.8 var(--mono); color:var(--zinc-300);}
+    .opening p+p {margin-top:17px;}
+    .steam-status {text-align:center; color:var(--brand-green); font:600 13px/1.6 var(--mono); margin-top:20px;}
+    .demo-description {font-size:16px;}
+    .demo-description strong {color:var(--zinc-200); font-weight:600;}
+    .demo-shell {margin-top:22px; border:1px solid var(--zinc-800); background:#000; border-radius:8px; overflow:hidden; box-shadow:0 16px 36px rgba(16,185,129,.12);}
+    .screenshot-view {display:flex; align-items:center; justify-content:center; background:#000; width:100%; border:0; padding:0; cursor:zoom-in;}
+    .screenshot-view img {width:100%; max-width:1332px; height:auto;}
+    .screenshot-view:focus-visible {outline-offset:-4px;}
+    .game-frame {display:block; width:100%; height:min(900px, 88vh); height:min(900px, 88dvh); min-height:320px; border:0; background:#000;}
+    .demo-shell:fullscreen {width:100%; max-width:none; height:100%; margin:0; border:none; border-radius:0;}
+    .demo-shell:fullscreen .game-frame {height:100%; min-height:0;}
+    .demo-actions {display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;}
+    .primary,.secondary {font:600 14px/1.5 var(--mono); border-radius:4px; padding:11px 20px; transition:background-color .2s,border-color .2s,color .2s;}
+    .primary {background:var(--brand-green); color:var(--zinc-950); border:1px solid transparent;}
+    .primary:hover {background:var(--brand-green); color:var(--zinc-950); filter:brightness(1.12);}
+    .primary:disabled {opacity:.5; cursor:wait;}
+    .secondary {border:1px solid var(--zinc-700); color:var(--zinc-400); background:transparent; font-size:12px; padding:11px 14px;}
+    .secondary:hover {border-color:var(--brand-green); color:var(--brand-green);}
+    .play-note {margin-top:14px; text-align:center; font:400 12px/1.65 var(--mono); color:var(--zinc-400);}
+    .play-note p+p {margin-top:3px; font-size:11px; color:var(--zinc-500);}
+    .security-note {width:calc(100% - 2 * var(--gutter)); max-width:600px; margin:14px auto 0; font:400 11px/1.6 var(--mono); text-align:center; color:var(--zinc-500);}
+    .security-note strong {font-weight:400; color:var(--brand-green);}
+    .demo-notice {font:400 12px/1.6 var(--mono); text-align:center; color:var(--zinc-400); margin:10px auto 0;}
+    .demo-notice a {text-decoration:underline; color:var(--brand-green);}
+    .devlog {margin-top:54px; padding:24px; border:1px solid rgba(39,39,42,.8); background:rgba(24,24,27,.2); border-radius:8px;}
+    .devlog .section-label {margin-bottom:8px; letter-spacing:normal;}
+    .devlog-copy {font:400 12px/1.6 var(--sans); color:var(--zinc-500); margin-bottom:16px;}
+    .signup {display:flex; gap:8px;}
+    .email {flex:1; min-width:0; border:1px solid rgba(63,63,70,.6); border-radius:4px; background:var(--zinc-900); color:var(--zinc-200); font:400 14px/1.5 var(--mono); padding:10px 16px;}
+    .email::placeholder {color:var(--zinc-600);}
+    .email:focus {outline:1px solid var(--brand-green); border-color:var(--brand-green); outline-offset:0;}
+    .signup .primary {padding:10px 24px;}
+    .form-message {margin-top:12px; font:400 12px/1.6 var(--mono); color:var(--brand-green);}
+    .form-message.error {color:#f87171;}
+    .site-footer {border-top:1px solid var(--zinc-900); font:400 12px/1.6 var(--mono); color:var(--zinc-600); padding:24px 0;}
+    .footer-inner {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .footer-links {display:flex; flex-wrap:wrap; justify-content:center; gap:16px;}
+    .pending {color:var(--zinc-600);}
+    .sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%);}
+    .zoom-dialog {border:1px solid var(--zinc-700); padding:0; color:var(--zinc-100); background:var(--zinc-950); width:100%; max-width:none; height:100%; max-height:none; margin:0;}
+    .zoom-dialog::backdrop {background:rgba(0,0,0,.92);}
+    .zoom-dialog[open] {display:flex; flex-direction:column;}
+    .zoom-toolbar {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 16px; border-bottom:1px solid var(--zinc-800); font:400 12px/1.5 var(--mono); color:var(--zinc-400);}
+    .zoom-buttons {display:flex; gap:8px;}
+    .zoom-viewport {flex:1; min-height:0; overflow:auto; background:#000; padding:8px;}
+    .zoom-viewport img {width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; margin:auto;}
+    .zoom-viewport.actual img {width:1332px; max-width:none; max-height:none; margin:0;}
+    @media (max-width:639px) {
+      :root {--gutter:20px;}
+      main {padding:34px 0 44px;}
+      .brand-logo {width:192px;height:192px;}
+      .prose {font-size:16px;}
+      .section {margin-top:42px;}
+      .opening {font-size:13px; padding:18px 16px;}
+      .devlog {margin-top:42px; padding:20px;}
+      .signup {flex-direction:column;}
+      .footer-inner {flex-direction:column; text-align:center; gap:8px;}
+      .game-frame {height:80vh; height:80dvh;}
+      .demo-actions .primary {min-height:44px;}
+      .demo-actions .secondary {min-height:44px;}
+    }
+    @media (prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto!important; transition:none!important;}}
+    .privacy-notice {margin-top:12px; font:400 12px/1.6 var(--sans); color:var(--zinc-400);}
+    .privacy-notice a,.consent-copy a {color:var(--brand-green);text-decoration:underline;}
+    .footer-link-button {font:inherit;color:var(--zinc-400);border:0;padding:0;background:none;text-decoration:underline;}
+    .footer-link-button:hover {color:var(--brand-green);}
+    .consent-panel {position:fixed;z-index:20;bottom:16px;right:16px;width:min(420px,calc(100% - 32px));padding:18px;background:var(--zinc-950);border:1px solid var(--zinc-700);border-radius:8px;box-shadow:0 4px 20px #0008;}
+    .consent-copy {font:400 13px/1.6 var(--sans);color:var(--zinc-300);margin:0 0 14px;}
+    .consent-actions {display:flex;gap:8px;flex-wrap:wrap;}
+    .consent-choice {flex:1 1 140px;padding:10px 8px;border:1px solid var(--brand-green);border-radius:4px;background:transparent;color:var(--brand-green);font:600 12px/1.5 var(--mono);}
+    .consent-choice:hover,.consent-choice:focus-visible {background:var(--zinc-800);}
+    .consent-status {margin-top:10px;font:400 11px/1.5 var(--mono);color:var(--zinc-400);}
+    @media(max-width:480px) {.consent-panel {right:8px;bottom:8px;width:calc(100% - 16px);padding:14px;}}
+  </style><style>.policy h2{margin:28px 0 10px}.policy h1{font-size:clamp(26px,5vw,34px);line-height:1.3}.policy .techline{margin-top:8px}.policy a{color:var(--brand-green);text-decoration:underline}.policy ul{padding-left:20px}.policy li{margin:6px 0}</style></head><body><header class="site-header"><div class="narrow header-inner"><a class="ready" href="index.html">// TXTIGENCE</a><span class="est">EST. 2026</span></div></header><main class="narrow policy"><div class="brand"><img src="assets/txtigence-logo.svg" width="108" height="108" alt="TXTIGENCE logo"><div class="brand-name">TXTIGENCE</div></div><h1>Privacy Policy</h1>
+<p class="techline">Last updated: November 28, 2026</p>
+<div class="prose">
+<h2 class="section-label">01 // Overview</h2>
+<p>TXTIGENCE respects your privacy. This Privacy Policy explains how we collect, use, store, and protect information when you visit our website, subscribe to the TXTIGENCE Devlog, or play our publicly accessible web demo.</p>
+<h2 class="section-label">02 // Website Analytics</h2>
+<p>With your consent, our website uses Google Analytics to understand how visitors discover and interact with TXTIGENCE. Analytics may include website visits and interactions, approximate location at country and city level, browser, operating system and device information, screen resolution, traffic sources, session duration and engagement, and newsletter form submission events.</p>
+<p>We use this information to improve our website, understand our audience, and evaluate our development and publishing activities. We do not use Google Signals or personalized advertising, and we do not intentionally send email addresses or other directly identifying information to Google Analytics.</p>
+<h2 class="section-label">03 // Cookies and Consent</h2>
+<p>Analytics cookies are optional. Google Analytics is activated only after you accept analytics. You can accept or decline when you first visit the website. Your preference is stored in browser local storage and remains valid for 180 days.</p>
+<p>You may change or withdraw consent at any time using Cookie settings at the bottom of the landing page. Withdrawal disables further analytics collection and removes accessible analytics cookies. Declining analytics does not restrict access to the website, demo, or newsletter subscription.</p>
+<p>Website hosting, Google Fonts and other services necessary to provide the features you request may process technical information independently of analytics consent.</p>
+<h2 class="section-label">04 // TXTIGENCE Devlog</h2>
+<p>When you voluntarily subscribe, we collect and maintain:</p>
+<ul><li>Your email address.</li><li>Subscription date and status.</li><li>Email sending records.</li><li>Unsubscription date, where applicable.</li><li>A unique identifier used to manage your subscription securely.</li></ul>
+<p>We use this information to deliver development updates, technical articles, game announcements, playtest opportunities, and other TXTIGENCE-related news. You may unsubscribe at any time using the link provided in our emails. Subscription is entirely optional; an email address is required only if you wish to receive the Devlog.</p>
+<h2 class="section-label">05 // The Hollow Spire Web Demo</h2>
+<p>The Hollow Spire, at <a href="https://demo.txtigence.com">demo.txtigence.com</a>, is an interactive fiction game you can play in your browser. It requires no account and does not request your name, email address, or other personal details.</p>
+<p>The demo itself does not use cookies, browser storage, analytics, advertising trackers, or external AI services. Your commands are processed on our game server over an encrypted connection. The server is hosted by Amazon Web Services in Frankfurt, Germany.</p>
+<p>Our gameplay privacy policy requires that game state and saved games be deleted when the session disconnects or after 30 minutes of inactivity. Transcript recording must remain disabled in the public browser demo, and leftover session files must be cleared when the server restarts after a crash.</p>
+<p>To operate the service, diagnose problems and prevent abuse, technical records may include IP addresses, connection times, requests, browser identification information and error details, including commands that cause errors. Our retention policy requires deletion of technical logs within seven days, including copies in backups. IP addresses held by the connection limiter must be discarded 60 seconds after the last connection attempt from that address.</p>
+<p>Please avoid entering personal or sensitive information into the game. Everything you type is treated as a game command.</p>
+<h2 class="section-label">06 // Third-Party Services</h2>
+<p>We use the following services to operate TXTIGENCE:</p>
+<ul><li><strong>GitHub Pages</strong> — website hosting.</li><li><strong>Amazon Web Services (AWS)</strong> — game server hosting.</li><li><strong>Google Analytics</strong> — website usage statistics, with consent.</li><li><strong>Google Fonts</strong> — website typography.</li><li><strong>Google Sheets and Google Apps Script</strong> — subscription management.</li><li><strong>Gmail and Gmail API</strong> — email delivery.</li></ul>
+<p>These services may process technical or personal information necessary to provide their respective services, including on servers outside your country.</p>
+<p>For more information, see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>, and <a href="https://aws.amazon.com/privacy/">AWS Privacy Notice</a>.</p>
+<p>We do not sell your personal information.</p>
+<h2 class="section-label">07 // Legal Basis for Processing</h2>
+<p>Where applicable under data protection law, we process personal information based on your consent to receive the TXTIGENCE Devlog and to use website analytics; the provision of requested services; legitimate interests in operating and securing our services, subject to applicable safeguards; and compliance with applicable legal obligations. You may withdraw consent at any time.</p>
+<h2 class="section-label">08 // Data Retention and Security</h2>
+<p>We retain subscription information while your subscription remains active. Following unsubscription, subscription records may be retained to maintain subscription history, prevent unwanted communications, and comply with applicable legal obligations.</p>
+<p>Our Google Analytics retention policy is 14 months for user-level and event-level data subject to the retention setting, without resetting retention on new user activity. Aggregate reports are not governed by that setting. Demo retention commitments are described in section 05.</p>
+<p>We take reasonable technical and organizational measures to protect personal information against unauthorized access, disclosure, alteration, and misuse.</p>
+<h2 class="section-label">09 // Your Privacy Rights</h2>
+<p>Depending on applicable law, you may have the right to access your personal information, request correction or deletion, withdraw consent, request restriction of processing, object to certain processing, request data portability, and lodge a complaint with a relevant data protection authority.</p>
+<p>Privacy-related requests can be submitted using the contact information below.</p>
+<h2 class="section-label">10 // Changes to This Policy</h2>
+<p>This Privacy Policy may be updated as TXTIGENCE and its services evolve. The latest version will always be available on our website.</p>
+<h2 class="section-label">11 // Contact</h2>
+<p><strong>TXTIGENCE</strong></p>
+<p>For privacy-related questions, concerns, or requests:</p>
+<p>Email: <a href="mailto:hello@txtigence.com">hello@txtigence.com</a><br>Website: <a href="https://txtigence.com">https://txtigence.com</a></p>
+</div>
+<p style="margin-top:28px"><a class="secondary" href="index.html">RETURN TO TXTIGENCE.COM</a></p></main><footer class="site-footer"><div class="narrow">© 2026 TXTIGENCE. All rights reserved.</div></footer></body></html>
