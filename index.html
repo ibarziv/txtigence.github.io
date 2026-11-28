@@ -1,207 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J0X5VD55S6"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TXTIGENCE — AI-powered interactive fiction engine. Discover Lethaven and play The Hollow Spire in your browser.">
+  <title>TXTIGENCE | Next-Gen Interactive Fiction</title>
+  <link rel="icon" type="image/svg+xml" href="assets/txtigence-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <script>
+    // A directly opened preview must not pollute production analytics or subscriptions.
+    const LOCAL_PREVIEW = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    if (!LOCAL_PREVIEW) {
+      const analytics = document.createElement('script');
+      analytics.async = true;
+      analytics.src = 'https://www.googletagmanager.com/gtag/js?id=G-J0X5VD55S6';
+      document.head.appendChild(analytics);
       gtag('js', new Date());
       gtag('config', 'G-J0X5VD55S6');
-    </script>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEXTIGENCE | Next-Gen Interactive Fiction</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .terminal-cursor::after {
-            content: '_';
-            animation: blink 1s infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-    </style>
+    }
+  </script>
+  <style>
+    /* Original zinc palette; one official brand green. */
+    :root {
+      color-scheme: dark;
+      --zinc-950:#09090b; --zinc-900:#18181b; --zinc-800:#27272a;
+      --zinc-700:#3f3f46; --zinc-600:#52525b; --zinc-500:#71717a;
+      --zinc-400:#a1a1aa; --zinc-300:#d4d4d8; --zinc-200:#e4e4e7; --zinc-100:#f4f4f5;
+      --brand-green:#10B981;
+      --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'Fira Code', 'DejaVu Sans Mono', Consolas, monospace;
+      --gutter:24px;
+    }
+    *,*::before,*::after {box-sizing:border-box;}
+    [hidden] {display:none!important;}
+    body {margin:0; min-height:100vh; display:flex; flex-direction:column; background:var(--zinc-950); color:var(--zinc-100); font-family:var(--sans);}
+    ::selection {background:var(--brand-green); color:var(--zinc-950);}
+    img {display:block; max-width:100%;}
+    button,input {font:inherit;}
+    button {cursor:pointer;}
+    a {color:inherit; text-decoration:none;}
+    a:hover {color:var(--brand-green);}
+    :focus-visible {outline:2px solid var(--brand-green); outline-offset:4px;}
+    p,h1,h2,h3,figure {margin:0;}
+    .narrow {width:calc(100% - 2 * var(--gutter)); max-width:672px; margin-inline:auto; min-width:0;}
+    .wide {width:calc(100% - 2 * var(--gutter)); max-width:1440px; margin-inline:auto; min-width:0;}
+    .site-header {background:rgba(24,24,27,.3); border-bottom:1px solid rgba(39,39,42,.8); padding:16px 0; font-family:var(--mono);}
+    .header-inner {display:flex; justify-content:space-between; align-items:center; gap:12px;}
+    .ready {color:var(--brand-green); font-size:14px; font-weight:600; letter-spacing:.05em;}
+    .est {font-size:12px; color:var(--zinc-500); white-space:nowrap;}
+    main {flex:1; padding:48px 0 64px;}
+    .brand {display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:30px;}
+    .brand-logo {width:224px; height:224px; object-fit:contain; margin-bottom:2px; filter:drop-shadow(0 0 15px rgba(16,185,129,.15));}
+    .brand-name {font-family:var(--mono); font-size:clamp(25px,4vw,32px); line-height:1.3; letter-spacing:.12em; color:var(--brand-green); font-weight:600;}
+    .tagline {margin-top:10px; font-family:var(--mono); font-size:12px; color:var(--zinc-500); letter-spacing:.1em; line-height:1.65; text-transform:uppercase;}
+    .prose {color:var(--zinc-400); font-weight:300; font-size:17px; line-height:1.7;}
+    .prose p+p {margin-top:16px;}
+    .techline {font:400 13px/1.7 var(--mono); color:var(--zinc-500); margin-top:16px;}
+    .section {margin-top:54px;}
+    .section-label {font:600 14px/1.6 var(--mono); letter-spacing:.05em; color:var(--brand-green); text-transform:uppercase; margin-bottom:10px;}
+    .lethaven-logo-slot {display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; min-height:100px; margin:14px 0 22px;}
+    .lethaven-title {width:100%;}
+    .lethaven-logo {width:100%; height:auto; object-fit:contain;}
+    .story-hook {font-weight:600; color:var(--zinc-200);}
+    .opening {border:1px solid rgba(16,185,129,.38); border-radius:8px; padding:22px 24px; margin:0 0 25px; background:rgba(24,24,27,.18); font:400 14px/1.8 var(--mono); color:var(--zinc-300);}
+    .opening p+p {margin-top:17px;}
+    .steam-status {text-align:center; color:var(--brand-green); font:600 13px/1.6 var(--mono); margin-top:20px;}
+    .demo-description {font-size:16px;}
+    .demo-description strong {color:var(--zinc-200); font-weight:600;}
+    .demo-shell {margin-top:22px; border:1px solid var(--zinc-800); background:#000; border-radius:8px; overflow:hidden; box-shadow:0 16px 36px rgba(16,185,129,.12);}
+    .screenshot-view {display:flex; align-items:center; justify-content:center; background:#000; width:100%; border:0; padding:0; cursor:zoom-in;}
+    .screenshot-view img {width:100%; max-width:1332px; height:auto;}
+    .screenshot-view:focus-visible {outline-offset:-4px;}
+    .game-frame {display:block; width:100%; height:min(900px, 88vh); height:min(900px, 88dvh); min-height:320px; border:0; background:#000;}
+    .demo-shell:fullscreen {width:100%; max-width:none; height:100%; margin:0; border:none; border-radius:0;}
+    .demo-shell:fullscreen .game-frame {height:100%; min-height:0;}
+    .demo-actions {display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px;}
+    .primary,.secondary {font:600 14px/1.5 var(--mono); border-radius:4px; padding:11px 20px; transition:background-color .2s,border-color .2s,color .2s;}
+    .primary {background:var(--brand-green); color:var(--zinc-950); border:1px solid transparent;}
+    .primary:hover {background:var(--brand-green); color:var(--zinc-950); filter:brightness(1.12);}
+    .primary:disabled {opacity:.5; cursor:wait;}
+    .secondary {border:1px solid var(--zinc-700); color:var(--zinc-400); background:transparent; font-size:12px; padding:11px 14px;}
+    .secondary:hover {border-color:var(--brand-green); color:var(--brand-green);}
+    .play-note {margin-top:14px; text-align:center; font:400 12px/1.65 var(--mono); color:var(--zinc-400);}
+    .play-note p+p {margin-top:3px; font-size:11px; color:var(--zinc-500);}
+    .security-note {width:calc(100% - 2 * var(--gutter)); max-width:600px; margin:14px auto 0; font:400 11px/1.6 var(--mono); text-align:center; color:var(--zinc-500);}
+    .security-note strong {font-weight:400; color:var(--brand-green);}
+    .demo-notice {font:400 12px/1.6 var(--mono); text-align:center; color:var(--zinc-400); margin:10px auto 0;}
+    .demo-notice a {text-decoration:underline; color:var(--brand-green);}
+    .devlog {margin-top:54px; padding:24px; border:1px solid rgba(39,39,42,.8); background:rgba(24,24,27,.2); border-radius:8px;}
+    .devlog .section-label {margin-bottom:8px; letter-spacing:normal;}
+    .devlog-copy {font:400 12px/1.6 var(--sans); color:var(--zinc-500); margin-bottom:16px;}
+    .signup {display:flex; gap:8px;}
+    .email {flex:1; min-width:0; border:1px solid rgba(63,63,70,.6); border-radius:4px; background:var(--zinc-900); color:var(--zinc-200); font:400 14px/1.5 var(--mono); padding:10px 16px;}
+    .email::placeholder {color:var(--zinc-600);}
+    .email:focus {outline:1px solid var(--brand-green); border-color:var(--brand-green); outline-offset:0;}
+    .signup .primary {padding:10px 24px;}
+    .form-message {margin-top:12px; font:400 12px/1.6 var(--mono); color:var(--brand-green);}
+    .form-message.error {color:#f87171;}
+    .site-footer {border-top:1px solid var(--zinc-900); font:400 12px/1.6 var(--mono); color:var(--zinc-600); padding:24px 0;}
+    .footer-inner {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .footer-links {display:flex; flex-wrap:wrap; justify-content:center; gap:16px;}
+    .pending {color:var(--zinc-600);}
+    .sr-only {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%);}
+    .zoom-dialog {border:1px solid var(--zinc-700); padding:0; color:var(--zinc-100); background:var(--zinc-950); width:100%; max-width:none; height:100%; max-height:none; margin:0;}
+    .zoom-dialog::backdrop {background:rgba(0,0,0,.92);}
+    .zoom-dialog[open] {display:flex; flex-direction:column;}
+    .zoom-toolbar {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 16px; border-bottom:1px solid var(--zinc-800); font:400 12px/1.5 var(--mono); color:var(--zinc-400);}
+    .zoom-buttons {display:flex; gap:8px;}
+    .zoom-viewport {flex:1; min-height:0; overflow:auto; background:#000; padding:8px;}
+    .zoom-viewport img {width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; margin:auto;}
+    .zoom-viewport.actual img {width:1332px; max-width:none; max-height:none; margin:0;}
+    @media (max-width:639px) {
+      :root {--gutter:20px;}
+      main {padding:34px 0 44px;}
+      .brand-logo {width:192px;height:192px;}
+      .prose {font-size:16px;}
+      .section {margin-top:42px;}
+      .opening {font-size:13px; padding:18px 16px;}
+      .devlog {margin-top:42px; padding:20px;}
+      .signup {flex-direction:column;}
+      .footer-inner {flex-direction:column; text-align:center; gap:8px;}
+      .game-frame {height:80vh; height:80dvh;}
+      .demo-actions .primary {min-height:44px;}
+      .demo-actions .secondary {min-height:44px;}
+    }
+    @media (prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto!important; transition:none!important;}}
+  </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-zinc-950">
-
-    <header class="border-b border-zinc-800/80 bg-zinc-900/30 backdrop-blur px-6 py-4">
-        <div class="max-w-4xl mx-auto flex justify-between items-center">
-            <span class="font-mono text-emerald-500 font-semibold tracking-wider text-sm">// SYSTEM.READY</span>
-            <span class="text-xs text-zinc-500 font-mono">EST. 2026</span>
+<body>
+  <header class="site-header">
+    <div class="narrow header-inner">
+      <span class="ready">// SYSTEM.READY</span>
+      <span class="est">EST. 2026</span>
+    </div>
+  </header>
+  <main>
+    <section class="narrow" aria-labelledby="brand-name">
+      <div class="brand">
+        <img class="brand-logo" src="assets/txtigence-logo.svg" alt="" width="224" height="224">
+        <h1 class="brand-name" id="brand-name">TXTIGENCE</h1>
+        <p class="tagline">// AI-POWERED ENGINE FOR INTERACTIVE FICTION</p>
+      </div>
+      <div class="prose">
+        <p>We are redefining text-driven electronic entertainment. TXTIGENCE brings together the depth of classic interactive fiction, modern AI-powered technology, dynamic game worlds, and interactive comic storytelling.</p>
+        <p>Built around the written word, our engine transforms traditional text adventures into rich, immersive experiences while preserving the freedom of imagination that makes interactive fiction unique.</p>
+      </div>
+      <p class="techline">Developed in Python &amp; Rust. Built for players. Designed for creators.</p>
+    </section>
+    <section class="narrow section" aria-labelledby="lethaven-title">
+      <p class="section-label">// FLAGSHIP TITLE</p>
+      <div class="lethaven-logo-slot">
+        <h2 class="lethaven-title" id="lethaven-title"><img class="lethaven-logo" src="assets/lethaven-logo.png" alt="Lethaven" width="2048" height="682"></h2>
+      </div>
+      <div class="opening" aria-label="Lethaven — opening passage">
+        <p>Cold first. Then the noise of a city that has been up for hours without you.</p>
+        <p>You have a name for wet brick and a name for traffic and a name for the ache behind your eyes. There is one thing on this street you cannot name, and you are standing in its shoes.</p>
+        <p>Your pockets: nothing. Your coat: not enough. Your hands: rough, capable, and no help at all.</p>
+        <p>Get up. Get off the street. Everything else can wait until you have done those two.</p>
+      </div>
+      <div class="prose">
+        <p class="story-hook">A city without power. A man without a past. A stray dog that refuses to leave.</p>
+        <p>Lethaven is a narrative-driven interactive fiction adventure set in a city suspended in perpetual twilight. With no memory of who you are, you must explore its streets, encounter its inhabitants, and piece together a past that seems just beyond your reach.</p>
+        <p>The city holds the answers. Finding them is up to you.</p>
+      </div>
+      <p class="steam-status">Coming to Steam</p>
+      <!-- TRAILER SLOT: add the approved release trailer here when available. No empty player. -->
+    </section>
+    <section class="section" aria-labelledby="demo-heading">
+      <div class="narrow">
+        <h2 class="section-label" id="demo-heading">// LIVE ENGINE DEMO</h2>
+        <div class="prose demo-description">
+          <p>Experience TXTIGENCE firsthand through <strong>The Hollow Spire</strong>, a short interactive fiction adventure that combines classic text-driven gameplay with dynamic worlds, intelligent command interpretation, real-time mapping, and interactive comic storytelling.</p>
+          <p>Play directly in your browser. No installation required.</p>
         </div>
-    </header>
+      </div>
+      <div class="narrow demo-shell" id="game-container">
+        <button type="button" id="game-poster" class="screenshot-view" aria-label="Enlarge The Hollow Spire screenshot" aria-haspopup="dialog">
+          <img id="demo-screenshot" src="assets/hollow-spire-screenshot.png" width="1332" height="920" alt="The Hollow Spire gameplay: a text terminal, status lines, minimap and a black-and-white interactive comic of the ritual chamber." loading="eager" decoding="sync">
+        </button>
+        <!-- No source until the visitor explicitly launches the demo. -->
+        <iframe id="game-frame" class="game-frame" title="The Hollow Spire interactive demo" allow="fullscreen" allowfullscreen hidden></iframe>
+      </div>
+      <div class="narrow demo-actions">
+        <button type="button" class="primary" id="launch-demo">INITIALIZE_DEMO.EXE</button>
+        <button type="button" class="secondary" id="enlarge-screenshot" aria-haspopup="dialog">View full screenshot</button>
+        <button type="button" class="secondary" id="fullscreen-demo" hidden>Full screen</button>
+        <button type="button" class="secondary" id="show-screenshot" hidden>Show screenshot</button>
+        <a class="secondary" id="open-demo" href="https://demo.txtigence.com" target="_blank" rel="noopener noreferrer" hidden>Open in new tab</a>
+      </div>
+      <p id="demo-notice" class="narrow demo-notice" role="status" hidden></p>
+      <div class="narrow play-note">
+        <p>Best played on a desktop or laptop for the full visual experience.</p>
+        <p>On smaller screens, the game automatically switches to text-only mode.</p>
+      </div>
+      <p class="security-note"><strong>// SECURITY NOTE:</strong> This interactive environment was built with AI-assisted development tools and thoroughly audited, tested, and vetted by a human engineer.</p>
+      <!-- Do not add an absolute safety or sandbox claim until isolation is verified. -->
+    </section>
+    <section class="narrow devlog" aria-labelledby="devlog-heading">
+      <h2 class="section-label" id="devlog-heading">// JOIN THE DEVLOG</h2>
+      <p class="devlog-copy">Get high-level architecture updates, engine breakdowns, game announcements, and early playtest access. No spam.</p>
+      <form id="signup-form" class="signup">
+        <label class="sr-only" for="email-input">Email address</label>
+        <input type="email" id="email-input" name="email" required autocomplete="email" placeholder="you@example.com" class="email">
+        <button type="submit" id="submit-button" class="primary">Subscribe</button>
+      </form>
+      <p id="form-message" class="form-message" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wide footer-inner">
+      <div>&copy; 2026 TXTIGENCE. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="mailto:hello@txtigence.com">contact</a>
+        <!-- Replace with real links before publication, never use href="#". -->
+        <span class="pending" title="Steam page pending">steam (soon)</span>
+        <span class="pending" title="Privacy policy pending — complete before public release">privacy (pending)</span>
+      </div>
+    </div>
+  </footer>
+  <dialog id="screenshot-dialog" class="zoom-dialog" aria-labelledby="screenshot-title">
+    <div class="zoom-toolbar">
+      <span id="screenshot-title">The Hollow Spire / Screenshot</span>
+      <div class="zoom-buttons">
+        <button type="button" class="secondary" id="zoom-size" aria-pressed="false">Actual size</button>
+        <button type="button" class="secondary" id="zoom-close" autofocus>Close</button>
+      </div>
+    </div>
+    <div class="zoom-viewport" id="zoom-viewport" tabindex="0" aria-label="Screenshot, scroll when viewed at actual size">
+      <img id="zoom-image" alt="Full screenshot of The Hollow Spire" width="1332" height="920">
+    </div>
+  </dialog>
+  <script>
+    const DEMO_URL = 'https://demo.txtigence.com';
+    const GOOGLE_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxmsA6jPYIMxte1n06oFMewHwOe3rRGG0k_9t2K5AoK1Rp5zMpYV-KA96oJlyE0dn9q/exec';
+    const byId = id => document.getElementById(id);
+    const shell = byId('game-container'), poster = byId('game-poster'), frame = byId('game-frame');
+    const launch = byId('launch-demo'), enlarge = byId('enlarge-screenshot');
+    const fullscreen = byId('fullscreen-demo'), showScreenshot = byId('show-screenshot'), openDemo = byId('open-demo');
+    const notice = byId('demo-notice');
+    let demoStarted = false, gameVisible = false;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function showGameNotice(message) {notice.textContent = message; notice.hidden = !message;}
+    function focusGame() {if (gameVisible) frame.focus({preventScroll:true});}
+    function scrollToGame() {shell.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'start'});}
+    function setGameVisible(visible) {
+      gameVisible = visible;
+      shell.classList.toggle('wide', visible);
+      shell.classList.toggle('narrow', !visible);
+      poster.hidden = visible;
+      frame.hidden = !visible;
+      launch.hidden = visible;
+      enlarge.hidden = visible;
+      fullscreen.hidden = !visible || !document.fullscreenEnabled || !shell.requestFullscreen;
+      showScreenshot.hidden = !visible;
+      openDemo.hidden = !visible;
+      if (!visible) showGameNotice('');
+    }
+    launch.addEventListener('click', () => {
+      const firstLaunch = !demoStarted;
+      setGameVisible(true);
+      if (firstLaunch) {demoStarted = true; frame.src = DEMO_URL;}
+      scrollToGame();
+      focusGame();
+    });
+    frame.addEventListener('load', () => {
+      // Do not steal focus if the visitor has moved to a different control during loading.
+      if (demoStarted && gameVisible && (document.activeElement === frame || document.activeElement === document.body)) focusGame();
+    });
+    showScreenshot.addEventListener('click', () => {
+      // The iframe stays mounted, preserving the current session when returning to the demo.
+      setGameVisible(false);
+      launch.textContent = 'RESUME_DEMO.EXE';
+      launch.focus({preventScroll:true});
+    });
+    fullscreen.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else {await shell.requestFullscreen(); focusGame();}
+        showGameNotice('');
+      } catch (error) {
+        showGameNotice('Full screen is unavailable in this browser. Use Open in new tab instead.');
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      fullscreen.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
+    });
 
-    <main class="max-w-2xl mx-auto px-6 py-12 flex-grow flex flex-col justify-center">
-        
-        <div class="mb-8 flex flex-col items-center sm:items-start text-center sm:text-left">
-            <img src="logo.png" alt="TEXTIGENCE Logo" class="w-48 h-48 sm:w-56 sm:h-56 object-contain mb-2 filter drop-shadow-[0_0_15px_rgba(16,185,129,0.2)]">
-            <p class="font-mono text-xs text-zinc-500 uppercase tracking-widest mt-2">// AI-Powered Engine for Interactive Fiction</p>
-        </div>
+    const dialog = byId('screenshot-dialog'), zoomViewport = byId('zoom-viewport'), zoomSize = byId('zoom-size');
+    let returnFocus = null;
+    function setActualSize(actual) {
+      zoomViewport.classList.toggle('actual', actual);
+      zoomSize.textContent = actual ? 'Fit to screen' : 'Actual size';
+      zoomSize.setAttribute('aria-pressed', String(actual));
+      zoomViewport.scrollTo(0,0);
+    }
+    function openScreenshot(event) {
+      returnFocus = event.currentTarget;
+      byId('zoom-image').src = byId('demo-screenshot').currentSrc || byId('demo-screenshot').src;
+      setActualSize(false);
+      dialog.showModal();
+    }
+    poster.addEventListener('click', openScreenshot);
+    enlarge.addEventListener('click', openScreenshot);
+    zoomSize.addEventListener('click', () => setActualSize(!zoomViewport.classList.contains('actual')));
+    byId('zoom-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {if (returnFocus) returnFocus.focus({preventScroll:true});});
 
-        <div class="space-y-4 text-zinc-400 font-light text-base sm:text-lg leading-relaxed mb-8 text-center sm:text-left">
-            <p>
-                We are redefining text-driven electronic entertainment. By blending modern performance loops with classic interactive fiction mechanics, we are building a dedicated ecosystem for deep, text-adventure systems.
-            </p>
-            <p class="text-sm font-mono text-zinc-500">
-                Current status: Building our core engine in Python & Rust. First production title slated for Steam release in late 2026.
-            </p>
-        </div>
-
-
-        <div class="mb-12 space-y-4">
-            <div class="text-center sm:text-left">
-                <h2 class="font-mono text-sm font-semibold text-emerald-400 uppercase tracking-wider mb-1">// LIVE ENGINE DEMO</h2>
-                <p class="text-zinc-400 font-light text-sm sm:text-base leading-relaxed">
-                    Experience our next-gen text adventure framework in action. Play our introductory technical demo, <strong>"The Hollow Spire,"</strong> directly in your desktop or mobile browser to see how the engine manages real-time state, complex parsing, and mobile-responsive rendering.
-                </p>
-            </div>
-
-            <div id="game-container" class="relative w-full max-w-[680px] mx-auto h-[320px] bg-black border border-zinc-800 rounded-lg overflow-hidden cursor-pointer group shadow-2xl shadow-emerald-950/10 transition-all duration-300 hover:border-emerald-800/60">
-                
-                <div id="game-poster" class="absolute inset-0 w-full h-full bg-zinc-900/40 backdrop-blur-[2px] bg-[url('preview.gif')] center/cover no-repeat flex flex-col items-center justify-center z-10 transition-all duration-300 group-hover:bg-zinc-900/20">
-                    
-                    <div class="absolute top-4 left-4 font-mono text-[10px] text-zinc-600 uppercase tracking-mono hidden sm:block">
-                        [Engine: Ready // Port: 8001]
-                    </div>
-                    
-                    <button class="px-6 py-3 font-mono font-semibold text-sm bg-emerald-600 hover:bg-emerald-500 text-zinc-950 rounded shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all duration-200 transform group-hover:scale-105">
-                        INITIALIZE_DEMO.EXE
-                    </button>
-                    
-                    <span class="text-[11px] font-mono text-zinc-500 mt-3 uppercase tracking-wider group-hover:text-zinc-400 transition-colors">
-                        Click to launch interactive environment
-                    </span>
-                </div>
-
-                <iframe id="game-frame" src="" class="w-full h-full border-none hidden" style="display: block; margin: 0; padding: 0; overflow: hidden;"></iframe>
-            </div>
-
-            <p class="text-[11px] font-mono text-zinc-500 text-center max-w-[600px] mx-auto leading-normal pt-1">
-                <span class="text-emerald-500/80">// SECURITY NOTE:</span> This interactive environment was built using AI-generation tools and thoroughly audited, tested, and vetted by a human engineer. It is completely safe, sandboxed, and secure to run in your browser.
-            </p>
-        </div>
-
-        <div class="border border-zinc-800/80 bg-zinc-900/20 p-6 rounded-lg backdrop-blur-sm">
-            <h3 class="font-mono text-sm font-semibold text-emerald-400 mb-2">// JOIN THE DEVLOG</h3>
-            <p class="text-xs text-zinc-500 mb-4">Get high-level architecture updates, engine breakdowns, and early playtest access. No spam.</p>
-            
-            <form id="signup-form" class="flex flex-col sm:flex-row gap-2">
-                <input 
-                    type="email" 
-                    id="email-input"
-                    name="email" 
-                    required 
-                    placeholder="you@example.com" 
-                    class="bg-zinc-900 border border-zinc-700/60 rounded px-4 py-2.5 text-sm text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-mono flex-grow transition-colors"
-                >
-                <button 
-                    type="submit" 
-                    id="submit-button"
-                    class="bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-mono font-semibold text-sm rounded px-6 py-2.5 transition-colors duration-200"
-                >
-                    Subscribe
-                </button>
-            </form>
-            
-            <p id="form-message" class="text-xs font-mono mt-3 hidden"></p>
-        </div>
-
-    </main>
-
-    <footer class="border-t border-zinc-900 px-6 py-6 text-center text-xs text-zinc-600 font-mono">
-        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div>&copy; 2026 TEXTIGENCE. All rights reserved.</div>
-            <div class="flex gap-4">
-                <a href="mailto:hello@txtigence.com" class="hover:text-emerald-400 transition-colors">contact</a>
-                <a href="#" class="hover:text-emerald-400 transition-colors">github</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // --- Game Iframe Lazy-Loading Implementation ---
-        document.getElementById('game-container').addEventListener('click', function() {
-            const poster = document.getElementById('game-poster');
-            const iframe = document.getElementById('game-frame');
-            
-            // טעינה חכמה של ה-URL הציבורי שלך רק בזמן הלחיצה האקטיבית
-            if (iframe.src === "" || iframe.src === window.location.href) {
-                // הדבק כאן את ה-Static IP הציבורי שקיבלת מאמזון
-                iframe.src = "https://demo.txtigence.com"; 
-            }
-            
-            poster.style.display = 'none';
-            iframe.style.display = 'block';
-            
-            // העברת הפוקוס האוטומטי ישירות למקלדת של ה-iframe
-            iframe.focus();
-        });
-
-
-        // --- Existing Devlog Sheet Endpoint & Logic ---
-        const GOOGLE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxmsA6jPYIMxte1n06oFMewHwOe3rRGG0k_9t2K5AoK1Rp5zMpYV-KA96oJlyE0dn9q/exec";
-
-        document.getElementById('signup-form').addEventListener('submit', function(e) {
-            e.preventDefault(); 
-            
-            const emailInput = document.getElementById('email-input');
-            const submitButton = document.getElementById('submit-button');
-            const messageText = document.getElementById('form-message');
-            const userEmail = emailInput.value;
-            
-            submitButton.disabled = true;
-            submitButton.innerText = "Submitting...";
-            submitButton.classList.add('opacity-50');
-            
-            fetch(GOOGLE_WEB_APP_URL, {
-                method: 'POST',
-                mode: 'no-cors', 
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ email: userEmail })
-            })
-            .then(() => {
-                if (typeof gtag === 'function') {
-                    gtag('event', 'generate_lead', {
-                        'event_category': 'engagement',
-                        'event_label': 'Devlog Subscription'
-                    });
-                }
-
-                messageText.innerText = "// SUCCESS: WELCOME TO THE DEVLOG.";
-                messageText.className = "text-xs font-mono mt-3 text-emerald-400 block";
-                emailInput.value = ""; 
-            })
-            .catch((error) => {
-                console.error('Error:', error);
-                messageText.innerText = "// ERROR: UNABLE TO CONNECT TO SERVER.";
-                messageText.className = "text-xs font-mono mt-3 text-red-400 block";
-            })
-            .finally(() => {
-                submitButton.disabled = false;
-                submitButton.innerText = "Subscribe";
-                submitButton.classList.remove('opacity-50');
-            });
-        });
-    </script>
+    // Existing Apps Script endpoint and no-cors JSON contract are unchanged.
+    byId('signup-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const emailInput = byId('email-input'), submitButton = byId('submit-button'), messageText = byId('form-message');
+      const userEmail = emailInput.value;
+      messageText.classList.remove('error');
+      if (LOCAL_PREVIEW) {
+        messageText.textContent = '// PREVIEW: NO SUBSCRIPTION SENT. TEST ON THE HOSTED SITE.';
+        messageText.hidden = false;
+        return;
+      }
+      submitButton.disabled = true;
+      submitButton.textContent = 'Submitting...';
+      messageText.hidden = true;
+      fetch(GOOGLE_WEB_APP_URL, {
+        method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:userEmail})
+      }).then(() => {
+        // Opaque response: a resolved fetch does not confirm the server accepted or saved the email.
+        gtag('event', 'generate_lead', {'event_category':'engagement', 'event_label':'Devlog Subscription'});
+        messageText.textContent = '// SUCCESS: WELCOME TO THE DEVLOG.';
+        messageText.hidden = false;
+        emailInput.value = '';
+      }).catch(error => {
+        console.error('Error:', error);
+        messageText.textContent = '// ERROR: UNABLE TO CONNECT TO SERVER.';
+        messageText.classList.add('error');
+        messageText.hidden = false;
+      }).finally(() => {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Subscribe';
+      });
+    });
+  </script>
 </body>
 </html>

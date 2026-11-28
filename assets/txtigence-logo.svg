@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="1254" height="1254" viewBox="0 0 1254 1254"
+     role="img" aria-labelledby="title desc">
+  <title id="title">TXTIGENCE logo — separated master geometry</title>
+  <desc id="desc">The exact traced geometry split into three editable SVG objects without redrawing.</desc>
+<g inkscape:groupmode="layer" inkscape:label="Partial Cog" id="layer-cog">
+</g>
+<g id="geometric-cog-v41-exact-union" fill="#10b981">
+  <path id="geometric-cog-union-path-v41" d="M 1033.707898 416.381786 A 453.109955 453.109955 0 0 0 1002.705893 361.706393 L 1078.583710 280.026908 L 956.973092 158.416290 L 875.293607 234.294107 A 453.109955 453.109955 0 0 0 715.094091 167.937295 L 710.991693 56.527459 L 539.008307 56.527459 L 534.905909 167.937295 A 453.109955 453.109955 0 0 0 374.706393 234.294107 L 293.026908 158.416290 L 171.416290 280.026908 L 247.294107 361.706393 A 453.109955 453.109955 0 0 0 180.937295 521.905909 L 69.527459 526.008307 L 69.527459 697.991693 L 180.937295 702.094091 A 453.109955 453.109955 0 0 0 247.294107 862.293607 L 171.416290 943.973092 L 293.026908 1065.583710 L 374.706393 989.705893 A 453.109955 453.109955 0 0 0 534.905909 1056.062705 L 539.008307 1167.472541 L 710.991693 1167.472541 L 715.094091 1056.062705 A 453.109955 453.109955 0 0 0 875.293607 989.705893 L 956.973092 1065.583710 L 1078.583710 943.973092 L 1002.705893 862.293607 A 453.109955 453.109955 0 0 0 1033.707898 807.618214 L 942.638079 764.029834 A 352.146305 352.146305 0 1 1 942.638079 459.970166 Z" fill="#10b981"/>
+</g>
+
+<g inkscape:groupmode="layer" inkscape:label="Connected Inner Symbol" id="layer-inner-symbol">
+
+    <g id="separated-inner-network">
+      <path id="upper-text-row-clean" d="M 679 601 L 616 551 C 603 540 590 536 575 536 L 387 536 C 370 536 359 523 359 503 C 359 483 371 470 387 470 L 577 470 C 590 470 603 478 614 490 L 691 590 Z" fill="#10b981"/>
+      <path id="lower-text-row-clean" d="M 679 639 L 616 689 C 603 700 590 704 575 704 L 387 704 C 370 704 359 717 359 737 C 359 757 371 770 387 770 L 577 770 C 590 770 603 762 614 750 L 691 650 Z" fill="#10b981"/>
+      <polygon id="spoke-hour-3" points="704.130,632.310 704.030,615.310 1014.450,613.500 1014.550,630.500" fill="#10b981"/>
+      <polygon id="spoke-hour-5" points="696.792,627.677 711.368,619.943 812.288,810.133 797.712,817.867" fill="#10b981"/>
+      <path id="spoke-hour-1" d="M 720 392 L 746 470 L 704.08 623.81" fill="none" stroke="#10b981" stroke-width="17.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon id="spoke-hour-2" points="710.104,629.878 698.056,617.742 852.476,464.432 864.524,476.568" fill="#10b981"/>
+<circle id="node-hour-5" cx="805" cy="814" r="34" fill="#10b981"/>
+      <circle id="node-hour-1" cx="720" cy="392" r="37.5" fill="#10b981"/>
+      <circle id="node-hour-2" cx="858.5" cy="470.5" r="34.5" fill="#10b981"/>
+      <circle id="node-hour-3" cx="1014.5" cy="622" r="32" fill="#10b981"/>
+      <circle id="clean-hub-circle" cx="704.08" cy="619.81" r="34" fill="#10b981"/>
+    </g>
+</g>
+
+  <g inkscape:groupmode="layer" inkscape:label="Middle Text Bar" id="layer-middle-bar">
+    <path id="middle-text-bar" d="M 387 586 C 370 586 359 599 359 619 C 359 639 371 652 387 652 L 585 652 C 597 650 608 641 613 623 C 613 610 604 594 584 586 Z" fill="#10b981"/>
+  </g>
+</svg>
